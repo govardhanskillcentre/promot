@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Library</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.prompt {
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.prompt.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.show-btn {
+    background: #eee;
+    color: #333;
+}
+
+.copy-btn {
+    background: #2563eb;
+    color: white;
+    flex: 1;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Prompt Library</h1>
+
+    <div class="card">
+
+        <h2>Website Development Prompt</h2>
+
+        <div class="prompt collapsed" id="prompt">
+Create a modern and professional responsive website.
+
+Requirements:
+1. Clean and attractive UI.
+2. Mobile-friendly design.
+3. Modern typography.
+4. Smooth animations.
+5. Professional colour combination.
+6. Fully functional buttons.
+7. Clean HTML, CSS and JavaScript code.
+
+Create a complete working website.
+        </div>
+
+        <div class="actions">
+            <button class="show-btn" onclick="toggleText()"
+                id="showBtn">Show More ↓</button>
+
+            <button class="copy-btn" onclick="copyText()">
+                📋 Copy Prompt
+            </button>
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+</div>
+
+<script>
+function toggleText() {
+    const prompt = document.getElementById("prompt");
+    const btn = document.getElementById("showBtn");
+
+    prompt.classList.toggle("collapsed");
+
+    btn.innerText = prompt.classList.contains("collapsed")
+        ? "Show More ↓"
+        : "Show Less ↑";
+}
+
+function copyText() {
+    const text = document.getElementById("prompt").innerText;
+
+    navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("message").innerText =
+            "✓ Prompt copied successfully!";
+    }).catch(() => {
+        document.getElementById("message").innerText =
+            "Copy failed. Please try again.";
+    });
+}
+</script>
+
+</body>
+</html>
